@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Triagem Previdenciária | Análise de Caso com IA</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- ==================== CABEÇALHO ==================== -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">⚖️</span>
+          <div>
+            <span class="logo-titulo">Advocacia Previdenciária</span>
+            <span class="logo-sub">Triagem Inteligente de Casos</span>
+          </div>
+        </div>
+        <span class="badge-ia">Análise por IA</span>
+      </div>
+    </header>
+
+    <!-- ==================== CONTAINER PRINCIPAL ==================== -->
+    <main class="container">
+
+      <!-- Introdução -->
+      <section class="intro">
+        <h1>Avalie seu caso previdenciário gratuitamente</h1>
+        <p>
+          Responda às perguntas abaixo e nossa inteligência artificial analisará
+          a viabilidade do seu caso, listará os documentos necessários e indicará
+          os próximos passos.
+        </p>
+      </section>
+
+      <!-- ==================== FORMULÁRIO ==================== -->
+      <div class="form-card" id="secao-formulario">
+
+        <!-- Barra de progresso -->
+        <div class="progress-wrapper">
+          <div class="progress-steps">
+            <div class="step active" id="step-1">
+              <div class="step-circle">1</div>
+              <span class="step-label">Dados Pessoais</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-2">
+              <div class="step-circle">2</div>
+              <span class="step-label">Situação INSS</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-3">
+              <div class="step-circle">3</div>
+              <span class="step-label">Contexto</span>
+            </div>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progress-bar"></div>
+          </div>
+        </div>
+
+        <form id="formulario-triagem" novalidate>
+
+          <!-- ===== ETAPA 1: Dados Pessoais ===== -->
+          <fieldset class="etapa ativa" id="etapa-1">
+            <legend class="etapa-titulo">Etapa 1 — Dados Pessoais</legend>
+
+            <div class="campo">
+              <label for="nome">Nome completo *</label>
+              <input type="text" id="nome" name="nome"
+                placeholder="Ex.: Maria da Silva" required />
+            </div>
+
+            <div class="linha-dupla">
+              <div class="campo">
+                <label for="idade">Idade *</label>
+                <input type="number" id="idade" name="idade"
+                  min="18" max="120" placeholder="Ex.: 58" required />
+              </div>
+              <div class="campo">
+                <label for="sexo">Sexo *</label>
+                <select id="sexo" name="sexo" required>
+                  <option value="">Selecione</option>
+                  <option value="Feminino">Feminino</option>
+                  <option value="Masculino">Masculino</option>
+                  <option value="Prefiro não informar">Prefiro não informar</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="estado">Estado (UF) *</label>
+              <select id="estado" name="estado" required>
+                <option value="">Selecione seu estado</option>
+                <option>AC</option><option>AL</option><option>AP</option>
+                <option>AM</option><option>BA</option><option>CE</option>
+                <option>DF</option><option>ES</option><option>GO</option>
+                <option>MA</option><option>MT</option><option>MS</option>
+                <option>MG</option><option>PA</option><option>PB</option>
+                <option>PR</option><option>PE</option><option>PI</option>
+                <option>RJ</option><option>RN</option><option>RS</option>
+                <option>RO</option><option>RR</option><option>SC</option>
+                <option>SP</option><option>SE</option><option>TO</option>
+              </select>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primario"
+                onclick="avancarEtapa(2)">Próximo &rarr;</button>
+            </div>
+          </fieldset>
+
+          <!-- ===== ETAPA 2: Situação Previdenciária ===== -->
+          <fieldset class="etapa" id="etapa-2">
+            <legend class="etapa-titulo">Etapa 2 — Situação Previdenciária</legend>
+
+            <div class="campo">
+              <label for="beneficio">Tipo de benefício buscado *</label>
+              <select id="beneficio" name="beneficio" required>
+                <option value="">Selecione</option>
+                <option value="Aposentadoria por Idade">Aposentadoria por Idade</option>
+                <option value="Aposentadoria por Tempo de Contribuição">Aposentadoria por Tempo de Contribuição</option>
+                <option value="Aposentadoria por Invalidez / Incapacidade Permanente">Aposentadoria por Invalidez / Incapacidade Permanente</option>
+                <option value="Aposentadoria Especial">Aposentadoria Especial</option>
+                <option value="Auxílio por Incapacidade Temporária (antigo Auxílio-Doença)">Auxílio por Incapacidade Temporária</option>
+                <option value="Benefício de Prestação Continuada (BPC/LOAS)">BPC / LOAS</option>
+                <option value="Pensão por Morte">Pensão por Morte</option>
+                <option value="Salário Maternidade">Salário Maternidade</option>
+                <option value="Revisão de Benefício já concedido">Revisão de Benefício já concedido</option>
+                <option value="Outro / Não sei ainda">Outro / Não sei ainda</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="tempoContribuicao">Tempo de contribuição ao INSS *</label>
+              <select id="tempoContribuicao" name="tempoContribuicao" required>
+                <option value="">Selecione</option>
+                <option value="Menos de 5 anos">Menos de 5 anos</option>
+                <option value="Entre 5 e 10 anos">Entre 5 e 10 anos</option>
+                <option value="Entre 10 e 15 anos">Entre 10 e 15 anos</option>
+                <option value="Entre 15 e 20 anos">Entre 15 e 20 anos</option>
+                <option value="Entre 20 e 25 anos">Entre 20 e 25 anos</option>
+                <option value="Entre 25 e 30 anos">Entre 25 e 30 anos</option>
+                <option value="Mais de 30 anos">Mais de 30 anos</option>
+                <option value="Não sei ao certo">Não sei ao certo</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="situacaoINSS">Situação atual no INSS *</label>
+              <select id="situacaoINSS" name="situacaoINSS" required>
+                <option value="">Selecione</option>
+                <option value="Nunca requerí benefício">Nunca requerí benefício</option>
+                <option value="Pedido em análise / aguardando resposta">Pedido em análise / aguardando resposta</option>
+                <option value="Benefício negado administrativamente">Benefício negado administrativamente</option>
+                <option value="Benefício suspenso ou cancelado">Benefício suspenso ou cancelado</option>
+                <option value="Recebo benefício mas acredito que o valor está errado">Recebo benefício mas acredito que o valor está errado</option>
+                <option value="Processo judicial em andamento">Processo judicial em andamento</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="doencaLimitacao">Possui doença, sequela ou limitação funcional? *</label>
+              <select id="doencaLimitacao" name="doencaLimitacao" required>
+                <option value="">Selecione</option>
+                <option value="Não">Não</option>
+                <option value="Sim — com laudo / CID documentado">Sim — com laudo / CID documentado</option>
+                <option value="Sim — sem documentação médica ainda">Sim — sem documentação médica ainda</option>
+                <option value="Sim — doença relacionada ao trabalho (LER/DORT/acidente)">Sim — doença relacionada ao trabalho (LER/DORT/acidente)</option>
+              </select>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-secundario"
+                onclick="voltarEtapa(1)">&larr; Voltar</button>
+              <button type="button" class="btn btn-primario"
+                onclick="avancarEtapa(3)">Próximo &rarr;</button>
+            </div>
+          </fieldset>
+
+          <!-- ===== ETAPA 3: Contexto do Caso ===== -->
+          <fieldset class="etapa" id="etapa-3">
+            <legend class="etapa-titulo">Etapa 3 — Contexto do Caso</legend>
+
+            <div class="campo">
+              <label for="descricaoCaso">
+                Descreva seu caso com suas palavras *
+                <span class="label-dica">Quanto mais detalhes, melhor a análise</span>
+              </label>
+              <textarea id="descricaoCaso" name="descricaoCaso" rows="6"
+                placeholder="Ex.: Trabalhei 28 anos como pedreiro e tenho problemas no joelho. Fui ao INSS pedir aposentadoria especial e negaram dizendo que faltou documentação..."
+                required></textarea>
+              <span class="contador-chars" id="contador">0 / 1000 caracteres</span>
+            </div>
+
+            <div class="campo">
+              <label for="urgencia">Nível de urgência *</label>
+              <select id="urgencia" name="urgencia" required>
+                <option value="">Selecione</option>
+                <option value="Pode aguardar — sem necessidade imediata">Pode aguardar — sem necessidade imediata</option>
+                <option value="Moderada — preciso resolver nos próximos meses">Moderada — preciso resolver nos próximos meses</option>
+                <option value="Urgente — estou sem renda ou com prazo a vencer">Urgente — estou sem renda ou com prazo a vencer</option>
+              </select>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-secundario"
+                onclick="voltarEtapa(2)">&larr; Voltar</button>
+              <button type="submit" class="btn btn-enviar" id="btn-enviar">
+                🔍 Analisar meu caso
+              </button>
+            </div>
+          </fieldset>
+
+        </form>
+      </div><!-- /.form-card -->
+
+      <!-- ==================== LOADING ==================== -->
+      <div class="loading-overlay" id="loading" aria-hidden="true">
+        <div class="loading-box">
+          <div class="spinner"></div>
+          <p class="loading-titulo">Analisando seu caso...</p>
+          <p class="loading-sub">
+            A IA está avaliando a viabilidade com base na legislação previdenciária.
+            Isso pode levar alguns segundos.
+          </p>
+        </div>
+      </div>
+
+      <!-- ==================== RESULTADO ==================== -->
+      <section class="resultado" id="secao-resultado" aria-live="polite"></section>
+
+    </main>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="footer">
+      <p>
+        Esta análise é gerada por inteligência artificial e tem caráter
+        <strong>informativo e preliminar</strong>. Não substitui a consulta com
+        um advogado habilitado na OAB.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
